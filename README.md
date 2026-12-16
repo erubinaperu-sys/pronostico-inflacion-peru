@@ -63,8 +63,8 @@ Ninguna mejora frente a los baselines es significativa al 5 %. El detalle y las 
 ## Cómo reproducir
 
 ```bash
-git clone <url-del-repositorio>
-cd <repositorio>
+git clone https://github.com/thebeast69911131/pronostico-inflacion-peru.git
+cd pronostico-inflacion-peru
 
 # Opción 1: conda
 conda env create -f environment.yml
