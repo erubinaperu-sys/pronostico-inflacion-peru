@@ -23,6 +23,7 @@ Pronosticar la inflación mensual del IPC de Lima Metropolitana a 1, 2 y 3 meses
 | Regla de validación | Eligió ETS, que en test quedó 10.º de 11 |
 | Modelo recomendado (48 meses fuera de muestra) | **Random Forest**: MASE 0,886 frente a 1,084 de la media móvil de 12 meses (Diebold-Mariano HLN p = 0,06–0,11) |
 | Intervalo de 90 % (test) | Cobertura de 90 %, ancho medio de 1,44 pp |
+| Impacto en caja (test) | Error medio de la provisión a 3 meses: S/ 6 226 por cada S/ 1 millón indexado, frente a S/ 7 102 con la media móvil |
 | Pronóstico dic-2026 a feb-2027 | Inflación interanual de 6,19 % a feb-2027; P(> 3 %) ≈ 100 % → activar cobertura |
 
 Ninguna mejora frente a los baselines es significativa al 5 %. El detalle y las limitaciones están en las conclusiones del notebook.
@@ -31,17 +32,31 @@ Ninguna mejora frente a los baselines es significativa al 5 %. El detalle y las 
 
 ```
 .
-├── pronostico_inflacion_peru.ipynb   # notebook principal (ejecutado, con salidas)
-├── requirements.txt                  # versiones fijadas de las librerías
+├── pronostico_inflacion_peru.ipynb   # notebook principal: orquesta el paquete y muestra resultados
+├── MODEL_CARD.md                     # uso previsto, métricas, supuestos, limitaciones y plan de monitoreo
+├── presentacion/
+│   └── presentacion_ejecutiva.pptx   # resumen para Tesorería: error traducido a soles
+├── src/inflacion/                    # código del proyecto (paquete Python)
+│   ├── config.py                     # parámetros: fecha de corte, horizonte, rezagos, series
+│   ├── datos.py                      # descarga de BCRPData, snapshot y verificación SHA-256
+│   ├── features.py                   # transformaciones, dataset supervisado y prueba de leakage
+│   ├── modelos.py                    # baselines, ETS, SARIMA/SARIMAX y ML con interfaz común
+│   ├── evaluacion.py                 # walk-forward, métricas, Diebold-Mariano HLN
+│   ├── intervalos.py                 # intervalos conformales, cobertura y Brier
+│   └── negocio.py                    # impacto en caja y evaluación de la regla de cobertura
+├── tests/                            # 28 pruebas unitarias (pytest)
+├── pyproject.toml                    # metadatos del paquete y configuración de pytest
+├── requirements.txt                  # versiones fijadas
 ├── environment.yml                   # entorno conda equivalente
 ├── data/bcrp/                        # snapshot de las 7 series (descarga del 12-dic-2026)
 │   ├── PN38705PM.csv ... PN01772AM.csv
-│   ├── SHA256SUMS.txt                # hash de cada CSV; el notebook lo verifica al cargar
+│   ├── SHA256SUMS.txt                # hash de cada CSV; se verifica al cargar
 │   ├── metadata.json                 # nombre oficial, fecha de descarga y rango de cada serie
 │   └── bcrp_consolidado.csv          # las 7 series juntas (solo referencia)
 └── salidas/                          # archivos generados por el notebook
     ├── pronosticos_walk_forward.csv  # todos los pronósticos por modelo, origen y horizonte
     ├── pronostico_final.csv          # pronóstico dic-2026 a feb-2027 con intervalos
+    ├── impacto_negocio.csv           # impacto en caja por modelo
     └── entorno_ejecucion.csv         # versiones con las que se ejecutó
 ```
 
@@ -60,6 +75,7 @@ python -m venv .venv
 .venv\Scripts\activate          # Windows  (Linux/Mac: source .venv/bin/activate)
 pip install -r requirements.txt
 
+pytest                                        # 28 pruebas (~2 s)
 jupyter lab pronostico_inflacion_peru.ipynb   # luego "Run All" (tarda ~2 minutos)
 ```
 
@@ -96,4 +112,4 @@ La bibliografía completa (métodos, pruebas estadísticas y modelos) está al f
 
 ## Declaración de uso de inteligencia artificial
 
-Se usó **Claude (Anthropic)** como asistente para estructurar el notebook, escribir y depurar código (descarga y verificación de datos, walk-forward, intervalos conformales, puntaje de Brier, gráficos), revisar la coherencia de los resultados y redactar este README y la bibliografía. Las referencias se verificaron contra sus fuentes. Los integrantes revisaron el código, ejecutaron el notebook, interpretaron los resultados y son responsables del contenido final.
+Se usó **Claude (Anthropic)** como asistente para estructurar el notebook, escribir y depurar código (descarga y verificación de datos, walk-forward, intervalos conformales, puntaje de Brier, gráficos), separar el código en el paquete `src/inflacion/` con sus pruebas, revisar la coherencia de los resultados y redactar este README, el model card, la presentación ejecutiva y la bibliografía. Las referencias se verificaron contra sus fuentes. Los integrantes revisaron el código, ejecutaron el notebook, interpretaron los resultados y son responsables del contenido final.
