@@ -1,0 +1,58 @@
+{
+  "PN38705PM": {
+    "nombre": "Índice de precios Lima Metropolitana (índice Dic.2021 = 100) - Índice de Precios al Consumidor (IPC)",
+    "descargado": "2026-12-12T21:19:29",
+    "inicio": "2002-1",
+    "primer_dato": "2002-01",
+    "ultimo_dato": "2026-11",
+    "n_obs": 299
+  },
+  "PN38707PM": {
+    "nombre": "Índice de precios Lima Metropolitana (índice Dic.2021 = 100) - IPC Sin Alimentos y Energía",
+    "descargado": "2026-12-12T21:19:30",
+    "inicio": "2002-1",
+    "primer_dato": "2002-01",
+    "ultimo_dato": "2026-11",
+    "n_obs": 299
+  },
+  "PN01207PM": {
+    "nombre": "Tipo de cambio - promedio del periodo (S/ por US$) - Interbancario - Promedio",
+    "descargado": "2026-12-12T21:19:31",
+    "inicio": "2002-1",
+    "primer_dato": "2002-01",
+    "ultimo_dato": "2026-11",
+    "n_obs": 299
+  },
+  "PN01660XM": {
+    "nombre": "Cotizaciones de productos (promedio del periodo) - Petróleo - WTI (US$ por barriles)",
+    "descargado": "2026-12-12T21:19:31",
+    "inicio": "2002-1",
+    "primer_dato": "2002-01",
+    "ultimo_dato": "2026-11",
+    "n_obs": 299
+  },
+  "PD04722MM": {
+    "nombre": "Tasas de interés del Banco Central de Reserva - Tasa de Referencia de la Política Monetaria",
+    "descargado": "2026-12-12T21:19:32",
+    "inicio": "2002-1",
+    "primer_dato": "2003-09",
+    "ultimo_dato": "2026-10",
+    "n_obs": 278
+  },
+  "PD12912AM": {
+    "nombre": "Expectativas macroeconómicas - Expectativa de Inflación a 12 meses",
+    "descargado": "2026-12-12T21:19:32",
+    "inicio": "2002-1",
+    "primer_dato": "2002-01",
+    "ultimo_dato": "2026-10",
+    "n_obs": 298
+  },
+  "PN01772AM": {
+    "nombre": "Producto bruto interno y demanda interna (índice 2007 = 100) - Sectores no Primarios",
+    "descargado": "2026-12-12T21:19:33",
+    "inicio": "2002-1",
+    "primer_dato": "2002-01",
+    "ultimo_dato": "2026-09",
+    "n_obs": 297
+  }
+}

@@ -1,0 +1,3 @@
+# Los CSV de datos se guardan byte a byte (sin convertir saltos de línea) para que coincidan con SHA256SUMS.txt
+data/** -text
+*.ipynb text eol=lf
