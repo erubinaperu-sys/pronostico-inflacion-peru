@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inflacion"
+version = "1.0.0"
+description = "Pronóstico de inflación mensual de Lima Metropolitana con series del BCRP"
+requires-python = ">=3.11"
+authors = [
+  { name = "Iver Castro Rivera" },
+  { name = "Iván Lázaro Illatopa" },
+  { name = "Leonardo Rubina" },
+  { name = "Mario Díaz Bendezú" },
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
