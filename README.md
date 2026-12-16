@@ -112,4 +112,4 @@ La bibliografía completa (métodos, pruebas estadísticas y modelos) está al f
 
 ## Declaración de uso de inteligencia artificial
 
-Se usó **Claude (Anthropic)** como asistente para estructurar el notebook, escribir y depurar código (descarga y verificación de datos, walk-forward, intervalos conformales, puntaje de Brier, gráficos), separar el código en el paquete `src/inflacion/` con sus pruebas, revisar la coherencia de los resultados y redactar este README, el model card, la presentación ejecutiva y la bibliografía. Las referencias se verificaron contra sus fuentes. Los integrantes revisaron el código, ejecutaron el notebook, interpretaron los resultados y son responsables del contenido final.
+Se usó **Claude (Anthropic)** como asistente para estructurar el notebook y depurar código (descarga y verificación de datos, walk-forward, intervalos conformales, puntaje de Brier, gráficos), separar el código en el paquete `src/inflacion/` con sus pruebas. Las referencias se verificaron contra sus fuentes. Los integrantes revisaron el código, ejecutaron el notebook, interpretaron los resultados y son responsables del contenido final.
